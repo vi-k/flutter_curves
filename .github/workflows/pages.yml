@@ -11,7 +11,7 @@ name: pages
 # branch-published site does, so web/CNAME stops being what carries the
 # domain and only records the intent. The domain is set once, in
 # Settings -> Pages -> Custom domain, or with
-# `gh api -X PUT repos/vi-k/flutter_curves/pages -f cname=yet-another.dev`.
+# `gh api -X PUT repos/vi-k/flutter_curves/pages -f cname=curves.yet-another.dev`.
 
 on:
   push:
@@ -57,8 +57,8 @@ jobs:
           channel: stable
           cache: true
 
-      # --base-href / is not decoration: the app is served from the apex
-      # domain, and the default /flutter_curves/ sends every asset one
+      # --base-href / is not decoration: the app is served from the root
+      # of its domain, and the default /flutter_curves/ sends every asset one
       # level deeper than it lies, which is a white page.
       - name: Build
         run: flutter build web --wasm --base-href /
